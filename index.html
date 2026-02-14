@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day Yamini ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4e8a,#ff9ecb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* Center Card */
+.card{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    padding:40px 60px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    animation:fadeIn 2s ease;
+}
+
+.card h1{
+    color:white;
+    font-size:45px;
+    margin:0;
+    animation:heartbeat 1.2s infinite;
+}
+
+.card h2{
+    color:white;
+    margin-top:15px;
+    font-weight:normal;
+}
+
+/* Heart animation */
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.2);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:white;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.5);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Button */
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e8a;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4e8a;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>❤️ Happy Valentine's Day ❤️</h1>
+    <h2>Dear Yamini 💖</h2>
+    <p style="color:white;">
+        You make my world beautiful and full of love 💕<br>
+        Forever in my heart ❤️
+    </p>
+    <button onclick="showLove()">Click for Love 💌</button>
+</div>
+
+<script>
+// Floating hearts generator
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+}
+setInterval(createHeart,300);
+
+// Button click message
+function showLove(){
+    alert("I Love You Yamini ❤️ Forever!");
+}
+</script>
+
+</body>
+</html>
